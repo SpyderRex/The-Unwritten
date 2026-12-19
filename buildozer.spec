@@ -3,12 +3,12 @@ title = The Unwritten
 package.name = unwritten
 package.domain = com.spyderrex
 source.dir = .
-source.include_exts = py,png,jpg,kv,json,ttf
+source.include_exts = py,png,jpg,kv,json,ttf,pem
 source.exclude_dirs = .github, bin, .buildozer, tests
 version = 1.0.0
 
-# urllib + certifi handle HTTPS, so no requests/native extras are needed
-requirements = python3,kivy==2.3.1,openssl,certifi
+# HTTPS uses urllib + the bundled certifi folder (no pip installs needed)
+requirements = python3,kivy==2.3.1,openssl
 
 icon.filename = %(source.dir)s/icon.png
 presplash.filename = %(source.dir)s/presplash.png
