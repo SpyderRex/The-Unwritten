@@ -2,58 +2,32 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
 
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Cache buildozer downloads (makes later builds much faster)
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.buildozer
-            .buildozer
-          key: buildozer-${{ hashFiles('buildozer.spec') }}
+      - uses: gradle/actions/setup-gradle@v4
 
-      - name: Install build dependencies
+      - name: Build release APK
         run: |
-          sudo apt-get update
-          sudo apt-get install -y git zip unzip autoconf automake libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
-          pip install --upgrade pip
-          pip install "buildozer==1.5.0" "cython==0.29.36" setuptools
-
-      # Buildozer tries to install the newest build-tools, currently a
-      # prerelease that sdkmanager can't fetch. The first pass downloads the
-      # SDK (and stops there); then a stable build-tools is installed.
-      - name: Download Android SDK (first pass)
-        run: yes | buildozer -v android debug || true
-
-      - name: Install stable build-tools
-        run: |
-          SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" "platforms;android-34" "platform-tools"
-          ls $SDK/build-tools
-
-      - name: Build debug APK
-        run: yes | buildozer -v android debug
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/TheUnwritten.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: the-unwritten-apk
-          path: bin/*.apk
+          path: out/TheUnwritten.apk

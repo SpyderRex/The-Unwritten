@@ -1,0 +1,8 @@
+<resources>
+    <color name="paper_dark">#FF120F11</color>
+    <style name="Theme.Unwritten" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/paper_dark</item>
+        <item name="android:statusBarColor">@color/paper_dark</item>
+        <item name="android:navigationBarColor">@color/paper_dark</item>
+    </style>
+</resources>
