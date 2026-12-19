@@ -8,7 +8,7 @@ source.exclude_dirs = .github, bin, .buildozer, tests
 version = 1.0.0
 
 # HTTPS uses urllib + the bundled certifi folder (no pip installs needed)
-requirements = python3,kivy==2.3.1,openssl
+requirements = python3,kivy==2.3.0,openssl
 
 icon.filename = %(source.dir)s/icon.png
 presplash.filename = %(source.dir)s/presplash.png
@@ -23,6 +23,9 @@ android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
 android.allow_backup = True
 android.enable_androidx = True
+
+# Pinned to a stable python-for-android release (newest one is broken)
+p4a.branch = v2024.01.21
 
 [buildozer]
 log_level = 2
